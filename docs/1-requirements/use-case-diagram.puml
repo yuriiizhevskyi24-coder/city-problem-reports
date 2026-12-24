@@ -2,21 +2,28 @@
 left to right direction
 skinparam packageStyle rectangle
 
-actor "Role One" as R1
-actor "Role Two" as R2
+actor "Resident" as R1
+actor "City Service Worker" as R2
 
-rectangle "Name of Your System" {
-  usecase "Do Something" as UC1
-  usecase "Do Something Else" as UC2
-  usecase "Do a Third Thing" as UC3
-  usecase "Do a Fourth Thing" as UC4
+rectangle "CityFix" {
+    usecase "UC1 Submit Problem Report" as UC1
+    usecase "UC2 View Report Status" as UC2
+    usecase "UC3 Review Problem Report" as UC3
+    usecase "UC4 Reject Problem Report" as UC4
+    usecase "UC5 Start Problem Resolution" as UC5
+    usecase "UC6 Complete Problem Resolution" as UC6
 }
 
-actor "External\nSystem" as Ext <<system>>
+actor "Maps Service" as Ext <<system>>
 
 R1 -- UC1
 R1 -- UC2
+
 R2 -- UC3
 R2 -- UC4
-UC2 -- Ext
+R2 -- UC5
+R2 -- UC6
+
+UC1 -- Ext
+
 @enduml

@@ -8,33 +8,41 @@ Source: [use-case-diagram.puml](use-case-diagram.puml)
 
 | Actor | Kind | What they want from the system |
 |---|---|---|
-| **Role One** | primary, a person | _TODO_ |
-| **Role Two** | primary, a person | _TODO_ |
-| **External System** | supporting, an external system | _TODO: what the system uses it for_ |
+| **Resident** | primary, a person | Подавати повідомлення про міські проблеми та відстежувати статус їх опрацювання. |
+| **City Service Worker** | primary, a person | Розглядати повідомлення, приймати або відхиляти їх та контролювати усунення проблем. |
+| **Maps Service** | supporting, an external system | Перевіряти дійсність місця розташування проблеми. |
 
-## Use case specification: UC2 Do Something Else
-
-<!-- Replace the title with the number and the name of YOUR main use case — the same name as in the diagram. -->
+## Use case specification: UC1 Submit Problem Report
 
 | Field | Content |
 |---|---|
-| **Primary actor** | _TODO: the actor who starts the use case_ |
+| **Primary actor** | Resident |
 | **Level** | user goal |
-| **Precondition** | _TODO: what is already true before the use case starts (for example: the customer is signed in)_ |
-| **Success guarantee** | _TODO: what is true in the system after success — something you could check in the database_ |
+| **Precondition** | Resident авторизований у системі. |
+| **Success guarantee** | У системі збережено новий Report зі статусом Submitted, пов'язаний із Resident, категорією та перевіреним місцем розташування. |
 
 **Main success scenario**
 
-1. _TODO: Role One does …_
-2. _TODO: System does …_
-3. _TODO_
-4. _TODO_
-5. _TODO_
+1. Resident вводить опис проблеми, вибирає категорію та вказує місце розташування. За бажанням додає фотографію.
+2. Resident надсилає повідомлення.
+3. System перевіряє наявність обов'язкових даних.
+4. System перевіряє місце розташування через Maps Service та отримує підтвердження його дійсності.
+5. System створює та зберігає Report зі статусом Submitted, пов'язуючи його з Resident.
+6. System повідомляє Resident про успішне подання повідомлення та надає його ідентифікатор.
 
 **Extensions**
 
-- **2a.** _TODO: the condition_:
-  _TODO: what the system does. The use case continues at step … / The use case ends._
-- **4a.** _TODO_
+- **3a.** Відсутні обов'язкові дані:
+  System повідомляє про необхідність заповнення обов'язкових полів. Report не створюється. Сценарій завершується.
 
-**Words used above.** _TODO (optional): every word that a reader could understand in two ways, with one meaning._
+- **4a.** Maps Service визначив місце розташування як недійсне:
+  System повідомляє про некоректне місце розташування. Report не створюється. Сценарій завершується.
+
+- **4b.** Maps Service недоступний:
+  System повідомляє про неможливість перевірити місце розташування та пропонує повторити спробу пізніше. Report не створюється. Сценарій завершується.
+
+**Words used above.**
+
+- **Report** — повідомлення мешканця про проблему міської інфраструктури.
+- **Submitted** — початковий статус успішно поданого повідомлення, яке очікує на розгляд працівником міської служби.
+- **Maps Service** — зовнішній сервіс перевірки місця розташування проблеми.

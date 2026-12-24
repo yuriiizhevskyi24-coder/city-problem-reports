@@ -1,15 +1,14 @@
-# Name of Your System
+# CityFix — City Problem Reports
 
-_TODO: 3–5 sentences. What is the system? Who uses it? Which problem does it solve — how is this done today, and
-what goes wrong?_
+CityFix — це система для подання та опрацювання повідомлень про проблеми міської інфраструктури. Мешканці міста можуть повідомляти про пошкоджені дороги, несправне вуличне освітлення, сміття та інші проблеми, а працівники міських служб — розглядати повідомлення та контролювати їх усунення. Зараз такі повідомлення часто подаються телефоном або через різні канали зв'язку, через що їх складно відстежувати. CityFix забезпечує централізоване збереження повідомлень та дозволяє мешканцям відстежувати статус їх опрацювання.
 
 | | |
 |---|---|
-| **Author** | _TODO: Surname Name, group_ |
-| **Roles** | _TODO: at least two human roles_ |
-| **Main use case** | _TODO: the use case that you specify in Lab 1 and build in Lab 5_ |
-| **Entity with a life cycle** | _TODO: its name and its states, e.g. Booking: Requested → Confirmed, Cancelled or Completed_ |
-| **External system** | _TODO: its name (in the code of Lab 5 it may be simulated)_ |
+| **Author** | Іжевський Юрій Геннадійович, ІПЗ-32 |
+| **Roles** | Resident, City Service Worker |
+| **Main use case** | UC1 Submit Problem Report |
+| **Entity with a life cycle** | Report: Submitted → Accepted → InProgress → Resolved; Submitted → Rejected |
+| **External system** | Maps Service |
 
 ## Labs
 
@@ -25,12 +24,7 @@ How AI was used: [docs/ai-log.md](docs/ai-log.md).
 
 ## Business rules
 
-The rules of your subject area that the system must keep, whoever uses it. Write two in Lab 1; add a row whenever
-you find another one (a guard or a time event of your state machine in Lab 3 is a business rule too).
-
 | # | Rule |
 |---|---|
-| BR-1 | _TODO: e.g. A student has at most one active application — one that is Submitted or Accepted._ |
-| BR-2 | _TODO_ |
-
-<!-- Everything marked TODO is yours to replace. When a lab is finished, no TODO is left on its page. -->
+| BR-1 | Повідомлення про проблему можна подати лише за наявності опису, категорії та дійсного місця розташування. |
+| BR-2 | Працівник міської служби може прийняти або відхилити лише повідомлення зі статусом Submitted. |
