@@ -1,54 +1,62 @@
-workspace "Name of Your System" "One sentence: what the system is for." {
+workspace "CityFix" "A system for reporting and resolving city infrastructure problems." {
 
     model {
-        roleOne = person "Role One" "What this person wants from the system"
-        roleTwo = person "Role Two" "What this person wants from the system"
+        resident = person "Resident" "Submits problem reports and tracks their status."
+        worker = person "City Service Worker" "Reviews problem reports and manages their resolution."
 
-        yourSystem = softwareSystem "Name of Your System" "What the system does, in one sentence" {
-            webApp = container "Web App" "What the users see and do here" "HTML, JavaScript" "Browser"
-            api = container "API" "The business rules of the system" "Python"
-            database = container "Database" "What the system remembers" "SQLite" "Database"
+        cityFix = softwareSystem "CityFix" "Manages reports about city infrastructure problems." {
+            webApp = container "Web App" "Allows residents to submit reports and workers to manage their resolution." "HTML, JavaScript" "Browser"
+            api = container "API" "Validates reports, applies business rules and manages report status." "Python, Flask"
+            database = container "Database" "Stores users, reports, categories, locations, attachments and status history." "SQLite" "Database"
         }
 
-        externalSystem = softwareSystem "External System" "What it does for your system" "External"
+        mapsService = softwareSystem "Maps Service" "Validates the location of reported problems." "External"
 
-        roleOne -> webApp "Does something with"
-        roleTwo -> webApp "Does something else with"
+        resident -> webApp "Submits reports and tracks their status"
+        worker -> webApp "Reviews reports and manages resolution"
+
         webApp -> api "Calls" "JSON/HTTP"
         api -> database "Reads and writes" "SQL"
-        api -> externalSystem "Sends something through" "HTTPS"
+        api -> mapsService "Validates problem location" "HTTPS"
     }
 
     views {
-        systemContext yourSystem "context" {
+        systemContext cityFix "context" {
             include *
             autolayout tb
         }
-        container yourSystem "containers" {
+
+        container cityFix "containers" {
             include *
             autolayout tb
         }
+
         styles {
             element "Person" {
                 shape Person
                 background #08427b
                 color #ffffff
             }
+
             element "Software System" {
                 background #1168bd
                 color #ffffff
             }
+
             element "External" {
                 background #8a8a8a
                 color #ffffff
             }
+
             element "Container" {
                 background #438dd5
                 color #ffffff
             }
+
             element "Database" {
                 shape Cylinder
             }
+
             element "Browser" {
                 shape WebBrowser
             }

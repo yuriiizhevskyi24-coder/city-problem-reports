@@ -1,7 +1,6 @@
 # Lab 4 — Architecture
 
-The model is one text file: [workspace.dsl](workspace.dsl) (Structurizr DSL). Both pictures below are **views of that
-one model**, exported from it.
+The model is one text file: [workspace.dsl](workspace.dsl) (Structurizr DSL). Both pictures below are **views of that one model**, exported from it.
 
 ## System context view
 
@@ -13,22 +12,48 @@ one model**, exported from it.
 
 | Container | Technology | What it is responsible for |
 |---|---|---|
-| **Web App** | _TODO_ | _TODO_ |
-| **API** | _TODO_ | _TODO_ |
-| **Database** | _TODO_ | _TODO_ |
+| **Web App** | HTML, JavaScript | Забезпечує взаємодію користувачів із системою, подання повідомлень, перегляд статусів та керування усуненням проблем. |
+| **API** | Python, Flask | Обробляє HTTP-запити, перевіряє вхідні дані, забезпечує виконання бізнес-правил, керує статусами повідомлень та взаємодіє з Maps Service і базою даних. |
+| **Database** | SQLite | Зберігає користувачів, повідомлення, категорії, місця розташування, фотографії та історію зміни статусів. |
 
-## ADR-001 — TODO: the decision, as one short sentence
+## ADR-001 — Validate problem location before saving a report
 
 **Status:** accepted
 
-**Context.** _TODO: the situation that makes a decision necessary, and what makes it hard. Refer to your models:
-a use case step, an extension, a business rule._
+**Context.**
 
-**Decision.** _TODO: what you decided, in the active voice: "The API …"._
+Відповідно до бізнес-правила BR-1, повідомлення про проблему можна подати лише за наявності опису, категорії та дійсного місця розташування.
+
+У сценарії UC1 Submit Problem Report на кроці 4 система перевіряє місце розташування через Maps Service. Зовнішній сервіс може визначити місце розташування як недійсне або бути тимчасово недоступним, що передбачено альтернативними сценаріями 4a та 4b.
+
+Необхідно забезпечити узгодженість даних і не допустити створення повідомлень із неперевіреним місцем розташування.
+
+**Decision.**
+
+API перевіряє місце розташування через Maps Service перед збереженням Report у базі даних.
+
+Якщо місце розташування недійсне, API повертає 400 Bad Request. Якщо Maps Service недоступний, API повертає 503 Service Unavailable.
+
+Report та пов'язані дані зберігаються в одній транзакції лише після успішної перевірки місця розташування.
+
+У навчальній реалізації Maps Service буде симульовано.
 
 **Consequences.**
 
-- ✓ _TODO: what becomes easier or safer_
-- ✗ _TODO: what becomes harder — every real decision has a price_
+- ✓ У базі даних не створюються повідомлення з неперевіреним місцем розташування.
+- ✓ Забезпечується виконання бізнес-правил BR-1 та BR-4.
+- ✓ Спрощується перевірка основного та альтернативних сценаріїв автоматизованими тестами.
+- ✗ Подання повідомлення залежить від доступності зовнішнього сервісу.
+- ✗ Перевірка місця розташування збільшує час обробки запиту.
 
-**Alternatives that were rejected.** _TODO (optional): what else you considered, and why not._
+**Alternatives that were rejected.**
+
+Розглядав варіант збереження повідомлення перед перевіркою місця розташування з подальшою асинхронною перевіркою.
+
+Відхилив цей варіант, оскільки він потребує додаткового стану повідомлення, механізму фонової обробки та ускладнює забезпечення узгодженості даних.
+
+## Implementation scope
+
+У лабораторній роботі №5 буде реалізовано основний сценарій UC1 Submit Problem Report через REST API.
+
+Повноцінний Web App та інші варіанти використання залишаються частиною цільової архітектури системи.
